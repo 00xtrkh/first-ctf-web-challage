@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Preview</h2>
+    <form method="POST" class="mb-4">
+        <div class="form-group">
+            <label for="template">Enter your template:</label>
+            <textarea class="form-control" id="template" name="template" rows="8">{% if template %}{{ template }}{% endif %}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Render</button>
+    </form>
+
+    {% if rendered is defined %}
+    <div class="card mt-4">
+        <div class="card-header">
+            <h3>Rendered Output</h3>
+        </div>
+        <div class="card-body">
+            {{ rendered | safe }}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="alert alert-danger mt-4">
+        <h4>Error</h4>
+        <pre>{{ error }}</pre>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
